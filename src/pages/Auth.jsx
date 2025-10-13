@@ -8,14 +8,14 @@ function Auth({ register}) {
   const [viewPasswordStatus,setViewPasswordStatus]=useState(false)
   return (
     <div> 
-      <div className="flex flex-col items-center justify-center h-screen bg-cover  bg-[url(https://wallpaperaccess.com/full/458400.jpg)]">
-       {/* <div className="flex flex-col items-center justify-center h-screen w-full" style={{backgroundColor:"rgb(0, 0, 0,0.3)"}}> */}
-<div className="p-10 text-center">
-  <h1 className='text-3xl text-white font-bold'>BOOK STORE</h1>
-  <div className=" text-center text-white bg-black p-5 my-5 ">
+      <div className="flex flex-col items-center justify-center h-screen bg-cover bg-center bg-fixed  bg-[url(https://images.freecreatives.com/wp-content/uploads/2016/02/Red-Flower-Background-Free-For-You.jpg)]">
        
-    <div style={{width:"90px",height:"90px",borderRadius:'50%'}}
-    className='text-center border mb-5 flex items-center justify-center'>
+   <div className="p-10 text-center">
+  <h1 className='text-3xl text-white font-bold'>  Wedding Vendor</h1>
+  <div className=" text-center text-white bg-black p-5 my-5  ">
+       
+    <div style={{width:"90px",height:"90px",borderRadius:'50%' ,margin:"0 auto"}}
+    className='text-center border mb-5 flex items-center justify-center '>
       <FontAwesomeIcon icon={faUser} className='text-3xl' /> 
     </div>
    <h1 className='text-3xl font-bold'>{register?"Register":"login"}</h1>
@@ -61,7 +61,7 @@ function Auth({ register}) {
 </div>
        </div>
       </div>
-    // </div>
+   
   )
 }
 

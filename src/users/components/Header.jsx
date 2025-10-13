@@ -16,7 +16,14 @@ function Header() {
         <div>
           <img src="https://i.pinimg.com/736x/b3/0f/53/b30f5329dc24ee41c74523491df36f7a.jpg" alt="" width={"40px"} />
         </div>
-        <div className='text-4xl font-bold ms-3'>Amora Wed</div>
+        {/* heading */}
+      <div className="w-full flex justify-center items-center">
+     <h1 className="text-5xl font-extrabold bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-transparent bg-clip-text drop-shadow-lg tracking-wide text-center">
+    Amora Wed
+    </h1>
+</div>
+
+
         <div className='hidden md:flex items-center justify-center '>
           <FontAwesomeIcon icon={faInstagram} />
           <FontAwesomeIcon className='ms-3' icon={faTwitter} />
