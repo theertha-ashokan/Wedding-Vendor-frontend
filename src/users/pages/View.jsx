@@ -39,7 +39,7 @@ function View() {
                   Our Elegant Wedding Decor package transforms any venue into a dreamy wedding location. From floral arrangements to lighting and furniture styling, we make your special day unforgettable. Every detail is carefully curated to match your vision and create magical memories.
                 </p>
                 <div className='flex justify-end mt-5'>
-                  <Link to={'/all-services'} className='bg-pink-600 text-white p-2 rounded flex items-center'>
+                  <Link to={'/all-books'} className='bg-pink-600 text-white p-2 rounded flex items-center'>
                     <FontAwesomeIcon icon={faBackward} className='me-2' />Back
                   </Link>
                   <button className='bg-green-600 text-white p-2 ms-5 rounded'>Book Now</button>

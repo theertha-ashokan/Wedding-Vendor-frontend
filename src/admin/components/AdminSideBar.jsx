@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 function AdminSideBar() {
   const [listStatus, setListstatus] = useState(false)
   return (
-    <div className='bg-sky-100 flex justify-center items-center flex-col px-23 py-30 '>
+    <div className='bg-pink-100 flex justify-center items-center flex-col px-23 py-30 '>
       <div className='bg-gray-400 rounded-full text-white flex justify-center items-center text-3xl' style={{ width: "70px", height: "70px" }}>
         <FontAwesomeIcon icon={faUser} />
       </div>

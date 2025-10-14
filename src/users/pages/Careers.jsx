@@ -10,9 +10,9 @@ function Careers() {
   return (
     <>
       <Header />
-      <div className="px-6 md:px-20 py-10">
+      <div className="px-6 md:px-20 py-10 bg-pink-100">
         {/* Page Title */}
-        <h1 className="text-3xl font-bold text-center mb-4">Join Our Wedding Team</h1>
+        <h1 className="text-3xl text-pink-700 font-bold text-center mb-4">Join Our Wedding Team</h1>
         <p className="text-gray-600 text-center max-w-3xl mx-auto mb-10">
           Be part of our mission to create unforgettable weddings! We're looking for passionate professionals in planning, décor, photography, catering, and more. Help couples celebrate their special day with elegance and joy.
         </p>
@@ -103,6 +103,15 @@ function Careers() {
           </div>
         </div>
       )}
+        {/* Call to Action Section */}
+<div className="bg-pink-100 py-12 text-center ">
+  <h2 className="text-3xl font-bold text-pink-800 mb-3">
+    Ready to Create Magical Weddings?
+  </h2>
+  <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
+    Join our talented family of designers, planners, and dream-makers. Let’s make every love story shine beautifully!
+  </p>
+</div>
 
       <Footer />
     </>

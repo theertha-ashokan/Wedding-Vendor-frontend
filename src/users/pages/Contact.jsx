@@ -8,14 +8,14 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 p-6 space-y-16">
+      <div className="min-h-screen bg-pink-50 p-6 space-y-16">
         {/* Contacts Info Section*/}
         <div>
           {/* Heading */}
-          <h1 className="text-4xl font-bold text-center mb-4">Contacts</h1>
+          <h1 className="text-4xl text-pink-700 font-bold text-center mb-4">Contacts</h1>
 
           {/* Paragraph */}
-          <p className="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+          <p className="text-center text-pink-600 mb-10 max-w-2xl mx-auto">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit.
             Nullam vehicula, justo a posuere suscipit, sapien sem fermentum nulla,
             a ultricies nisl ex sit amet libero.
@@ -25,29 +25,29 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
             {/* Location */}
             <div className="flex flex-col items-center">
-              <h2 className="font-semibold text-lg flex items-center gap-2">
-                <FontAwesomeIcon icon={faMapMarkerAlt} className="text-gray-500" />
+              <h2 className="font-semibold text-lg flex items-center gap-2 text-pink-700">
+                <FontAwesomeIcon icon={faMapMarkerAlt} className="text-pink-500" />
                 Location
               </h2>
-              <p>123 Main Street, City, Country</p>
+              <p className="text-pink-400">123 Main Street, City, Country</p>
             </div>
 
             {/* Phone */}
             <div className="flex flex-col items-center">
-              <h2 className="font-semibold text-lg flex items-center gap-2">
-                <FontAwesomeIcon icon={faPhoneAlt} className="text-gray-500" />
+              <h2 className="font-semibold text-lg flex items-center gap-2 text-pink-700">
+                <FontAwesomeIcon icon={faPhoneAlt} className="text-pink-500" />
                 Phone
               </h2>
-              <p>+1 234 567 890</p>
+              <p className="text-pink-400">+1 234 567 890</p>
             </div>
 
             {/* Email */}
             <div className="flex flex-col items-center">
-              <h2 className="font-semibold text-lg flex items-center gap-2">
-                <FontAwesomeIcon icon={faEnvelope} className="text-gray-500" />
+              <h2 className="font-semibold text-lg flex items-center gap-2 text-pink-700">
+                <FontAwesomeIcon icon={faEnvelope} className="text-pink-500" />
                 Email
               </h2>
-              <p>info@example.com</p>
+              <p className="text-pink-400">info@example.com</p>
             </div>
           </div>
         </div>
@@ -55,27 +55,27 @@ export default function ContactPage() {
         {/* Contact Form + Map Section */}
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Column 1 Form */}
-          <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h2 className="text-2xl font-semibold mb-6 text-center">Send Me a Message</h2>
+          <div className="bg-pink-100 p-6 rounded-lg shadow-lg">
+            <h2 className="text-2xl text-pink-700 font-semibold mb-6 text-center">Send Me a Message</h2>
 
             <form className="flex flex-col gap-4">
               <input
                 type="text"
                 placeholder="Name"
-                className="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-gray-200"
+                className="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-pink-200"
               />
               <input
                 type="email"
                 placeholder="Email"
-                className="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-gray-200"
+                className="border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-pink-200"
               />
               <textarea
                 placeholder="Message"
-                className="border border-gray-300 rounded-md p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 bg-gray-200"
+                className="border border-gray-300 rounded-md p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 bg-pink-200"
               />
               <button
                 type="submit"
-                className="bg-gray-900 text-white py-3 px-6 rounded-md flex items-center justify-center gap-2 hover:bg-gray-500 transition"
+                className="bg-pink-900 text-white py-3 px-6 rounded-md flex items-center justify-center gap-2 hover:bg-pink-500 transition"
               >
                 <FontAwesomeIcon icon={faPaperPlane} />
                 Send

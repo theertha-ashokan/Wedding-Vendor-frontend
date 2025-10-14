@@ -41,39 +41,40 @@ function Auth({ register }) {
   }
 
   // login
-  const handleLogin = async()=>{
-    const {email,password} = userDetails
-    if(!email || !password){
+  const handleLogin = async () => {
+    const { email, password } = userDetails
+    if (!email || !password) {
       toast.info("Please fill the form completely")
-    }else{
+    } else {
       //toast.success("Proceed to API CALL")
-      try{
+      try {
         const result = await loginAPI(userDetails)
         console.log(result);
-        if(result.status == 200){
-          
-        }else if(result.status == 404){
-          
-        }else{
+        if (result.status == 200) {
+
+        } else if (result.status == 404) {
+
+        } else {
           console.log(result);
-          
+
         }
-        
-      }catch(err){
+
+      } catch (err) {
         console.log(err);
-        
+
       }
-    } 
+    }
   }
 
 
   return (
     <div>
-      <div className="flex flex-col items-center justify-center h-screen bg-cover bg-center bg-fixed  bg-[url(https://images.creativefabrica.com/products/previews/2023/12/06/I0zdDL98Y/2ZARMGolFPMLJz9l8B8iDXGGFFR-desktop.jpg)]">
+      
+      <div className="flex flex-col items-center justify-center h-screen bg-cover bg-center bg-fixed  bg-[url(https://images.template.net/359897/Wedding-Pink-Background-edit-online-2.jpg)]">
 
         <div className="p-10 text-center">
-          <h1 className='text-3xl text-white font-bold'>Wedding Vendor</h1>
-          <div className=" text-center text-white bg-black p-5 my-5  ">
+          <h1 className='text-3xl text-pink-900 font-bold'>Wedding Vendor</h1>
+          <div className=" text-center text-white bg-pink-900/60 p-5 my-5  ">
 
             <div style={{ width: "90px", height: "90px", borderRadius: '50%', margin: "0 auto" }}
               className='text-center border mb-5 flex items-center justify-center '>
@@ -102,7 +103,7 @@ function Auth({ register }) {
               <div className='text-center'>
                 {
                   register ?
-                    <button type="button" onClick={handleRegister}  className=' bg-green-700 p-2 w-full rounded'>Register</button>
+                    <button type="button" onClick={handleRegister} className=' bg-green-700 p-2 w-full rounded'>Register</button>
                     :
                     <button type='button' onClick={handleLogin} className='bg-green-700 p-2 w-full rounded'>Login</button>
 
@@ -131,7 +132,7 @@ function Auth({ register }) {
         draggable
         pauseOnHover
         theme="colored"
-        
+
       />
 
     </div>

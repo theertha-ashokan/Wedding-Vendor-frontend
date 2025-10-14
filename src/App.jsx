@@ -14,8 +14,8 @@ import DashboardAdmin from "./admin/pages/DashboardAdmin"
 import CareerAdmin from "./admin/pages/CareerAdmin"
 import ResourceAdmin from "./admin/pages/ResourceAdmin"
 import SettingAdmin from "./admin/pages/SettingAdmin"
-
 import Pnf from './pages/Pnf'
+
 
 
 function App() {
