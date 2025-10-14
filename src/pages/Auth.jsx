@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ToastContainer, toast } from 'react-toastify'
 import { loginAPI, registerAPI } from '../services/allAPI'
+import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
 
 function Auth({ register }) {
   const [userDetails, setUserDetails] = useState({ username: "", email: "", password: "" })
@@ -31,8 +32,8 @@ function Auth({ register }) {
           setUserDetails({ username: "", email: "", password: "" })
           navigate('/login')
         } else {
-          console.log(result);
-
+          toast.warning("something went wrong..!!!")
+          setUserDetails({ username: "", email: "", password: "" })
         }
       } catch (err) {
         console.log(err);
@@ -51,12 +52,27 @@ function Auth({ register }) {
         const result = await loginAPI(userDetails)
         console.log(result);
         if (result.status == 200) {
+          toast.success("Login Successfully...!!")
+          sessionStorage.setItem("user", JSON.stringify(result.data.user))
+          sessionStorage.setItem("token", result.data.token)
+          setTimeout(() => {
+            if (result.data.user.role == "admin") {
+              navigate('/admin-dashboard')
+            } else {
+              navigate('/')
+            }
+          }, 2500);
+
+        } else if (result.status == 401) {
+          toast.warning(result.response.data)
+          setUserDetails({ username: "", email: "", password: "" })
 
         } else if (result.status == 404) {
-
+          toast.warning(result.response.data)
+          setUserDetails({ username: "", email: "", password: "" })
         } else {
-          console.log(result);
-
+          toast.warning("something went wrong..!!!")
+          setUserDetails({ username: "", email: "", password: "" })
         }
 
       } catch (err) {
@@ -69,10 +85,10 @@ function Auth({ register }) {
 
   return (
     <div>
-      
+
       <div className="flex flex-col items-center justify-center h-screen bg-cover bg-center bg-fixed  bg-[url(https://images.template.net/359897/Wedding-Pink-Background-edit-online-2.jpg)]">
 
-        <div className="p-10 text-center">
+        <div className="text-center">
           <h1 className='text-3xl text-pink-900 font-bold'>Wedding Vendor</h1>
           <div className=" text-center text-white bg-pink-900/60 p-5 my-5  ">
 
@@ -109,7 +125,31 @@ function Auth({ register }) {
 
                 }
               </div>
+              
               {/* goole authentication */}
+                 <div className=' text-center'>
+                     {!register && <p>-------------------------------------or-------------------------------------</p>}
+                     {
+                      !register &&
+                      <div className='my-5 text-center'>
+                        <GoogleOAuthProvider>
+                          <GoogleLogin
+    onSuccess={credentialResponse => {
+      console.log(credentialResponse);
+    }}
+    onError={() => {
+      console.log('Login Failed');
+    }}
+    useOneTap
+  />
+                        </GoogleOAuthProvider>
+
+                      </div>
+                     }
+                 </div>
+
+
+
               {
                 register ?
                   <p className='text-blue-600'>Are you already a user ? <Link to={'/login'} className='underline'>Login</Link> </p>
@@ -120,7 +160,6 @@ function Auth({ register }) {
           </div>
         </div>
       </div>
-
       <ToastContainer
         position="top-right"
         autoClose={3000}
