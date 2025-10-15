@@ -3,8 +3,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ToastContainer, toast } from 'react-toastify'
-import { loginAPI, registerAPI } from '../services/allAPI'
+import { registerAPI, loginAPI, googleLoginAPI } from '../services/allAPI'
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
+import { jwtDecode } from "jwt-decode"
+
+
 
 function Auth({ register }) {
   const [userDetails, setUserDetails] = useState({ username: "", email: "", password: "" })
@@ -82,6 +85,35 @@ function Auth({ register }) {
     }
   }
 
+  // google  login
+  const handleGoogleLogin = async (credentialResponse) => {
+    console.log("inside handleGoogleLogin");
+
+    const credential = credentialResponse.credential
+    const details = jwtDecode(credential)
+    console.log(details);
+    try {
+      const result = await googleLoginAPI({ username: details.name, email: details.email, password: 'googlepswd', profile: details.picture })
+      console.log(result);
+      if (result.status == 200) {
+        toast.success("Login successfully...")
+        sessionStorage.setItem("user", JSON.stringify(result.data.user))
+        sessionStorage.setItem("token", result.data.token)
+        setTimeout(() => {
+          if (result.data.user.role == "admin") {
+            navigate('/admin-dashboard')
+          } else {
+            navigate('/')
+          }
+        }, 2500);
+      }else{
+         toast.warning("something went wrong..!!!")
+      }
+    }
+    catch (err) {
+      console.log(err);
+    }
+  }
 
   return (
     <div>
@@ -127,27 +159,28 @@ function Auth({ register }) {
               </div>
               
               {/* goole authentication */}
-                 <div className=' text-center'>
-                     {!register && <p>-------------------------------------or-------------------------------------</p>}
-                     {
-                      !register &&
-                      <div className='my-5 text-center'>
-                        <GoogleOAuthProvider>
-                          <GoogleLogin
-    onSuccess={credentialResponse => {
-      console.log(credentialResponse);
-    }}
-    onError={() => {
-      console.log('Login Failed');
-    }}
-    useOneTap
-  />
-                        </GoogleOAuthProvider>
+                 {/* goole authentication */}
+              <div className='my-5 text-center'>
+                {!register && <p>-------------------------------------or-------------------------------------</p>}
+                {
+                  !register &&
+                  <div className='my-5 text-center flex justify-center w-full'>
 
-                      </div>
-                     }
-                 </div>
+                    <GoogleLogin
+                      onSuccess={credentialResponse => {
+                        console.log(credentialResponse);
+                        handleGoogleLogin(credentialResponse)
+                      }}
+                      onError={() => {
+                        console.log('Login Failed');
+                        useOneTap
+                      }}
+                    />
 
+
+                  </div>
+                }
+              </div>
 
 
               {

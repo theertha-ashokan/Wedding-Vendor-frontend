@@ -13,3 +13,8 @@ import SERVERURL from "./serverURL"
 export const loginAPI = async (reqBody)=>{
   return await  commonAPI("POST",`${SERVERURL}/login`,reqBody)
 }
+
+// google login api
+export const googleLoginAPI = async (reqBody)=>{
+  return await  commonAPI("POST",`${SERVERURL}/google-login`,reqBody)
+}
